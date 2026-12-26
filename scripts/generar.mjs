@@ -115,13 +115,54 @@ const { en } = await import(new URL("src/contenido/en.ts", SITIO));
 
 const capsulas = STACK.map((s) => `<picture><img src="imagenes/stack/${archivo(s)}.svg" alt="${s}" height="46"></picture>`).join("\n");
 
-const readme = (t, { cargo, idioma, sitio, correo }) => `<a href="https://jsebastiandq.com${t.base}"><img src="imagenes/cabecera-${t.idioma}.svg" alt="${NOMBRE}. ${cargo}" width="100%"></a>
+// La presentación es propia de GitHub: el sitio conserva su tono directo.
+const FICHA_ES = `const sebastian = {
+  rol: "full stack developer",
+  base: "Colombia",
+  programaDesde: 2015,
+  frontend: ["TypeScript", "React", "Next.js", "Tailwind", "GSAP"],
+  backend: ["PHP", "Node", "Python", "Prisma", "MySQL"],
+  tiendas: ["Shopify", "WooCommerce"],
+  automatiza: ["n8n", "webhooks", "APIs", "IA"],
+  enProduccion: [
+    "ecommerce en Shopify para 4 países",
+    "reservas con un agente automático",
+    "tiendas en WooCommerce con plugin propio",
+  ],
+  enseña: "desarrollo de software en el SENA, desde 2023",
+};
+
+while (sebastian.encuentra("trabajo repetido")) {
+  sebastian.automatiza.push("eso también");
+}`;
+
+const FICHA_EN = `const sebastian = {
+  role: "full stack developer",
+  base: "Colombia",
+  codingSince: 2015,
+  frontend: ["TypeScript", "React", "Next.js", "Tailwind", "GSAP"],
+  backend: ["PHP", "Node", "Python", "Prisma", "MySQL"],
+  stores: ["Shopify", "WooCommerce"],
+  automates: ["n8n", "webhooks", "APIs", "AI"],
+  inProduction: [
+    "Shopify ecommerce for 4 countries",
+    "reservations with an automated agent",
+    "WooCommerce stores with a custom plugin",
+  ],
+  teaches: "software development at SENA, since 2023",
+};
+
+while (sebastian.finds("repetitive work")) {
+  sebastian.automates.push("that too");
+}`;
+
+const readme = (t, { cargo, idioma, sitio, correo, ficha }) => `<a href="https://jsebastiandq.com${t.base}"><img src="imagenes/cabecera-${t.idioma}.svg" alt="${NOMBRE}. ${cargo}" width="100%"></a>
 
 ${idioma}
 
-${t.inicio.bio}
-
-${t.perfil.texto}
+\`\`\`ts
+${ficha}
+\`\`\`
 
 ## ${t.stack.titulo}
 
@@ -140,5 +181,5 @@ ${t.contacto.redes}
 `;
 
 const escribir = (nombre, texto) => writeFileSync(fileURLToPath(new URL(nombre, RAIZ)), texto);
-escribir("README.md", readme(es, { cargo: "Desarrollador full stack", idioma: "[English version](README.en.md)", sitio: "Sitio web", correo: "Correo" }));
-escribir("README.en.md", readme(en, { cargo: "Full stack developer", idioma: "[Versión en español](README.md)", sitio: "Website", correo: "Email" }));
+escribir("README.md", readme(es, { cargo: "Desarrollador full stack", idioma: "[English version](README.en.md)", sitio: "Sitio web", correo: "Correo", ficha: FICHA_ES }));
+escribir("README.en.md", readme(en, { cargo: "Full stack developer", idioma: "[Versión en español](README.md)", sitio: "Website", correo: "Email", ficha: FICHA_EN }));

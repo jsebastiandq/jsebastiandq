@@ -2,9 +2,27 @@
 
 [Versión en español](README.md)
 
-I'm a full stack developer. I build websites, online stores and automations.
+```ts
+const sebastian = {
+  role: "full stack developer",
+  base: "Colombia",
+  codingSince: 2015,
+  frontend: ["TypeScript", "React", "Next.js", "Tailwind", "GSAP"],
+  backend: ["PHP", "Node", "Python", "Prisma", "MySQL"],
+  stores: ["Shopify", "WooCommerce"],
+  automates: ["n8n", "webhooks", "APIs", "AI"],
+  inProduction: [
+    "Shopify ecommerce for 4 countries",
+    "reservations with an automated agent",
+    "WooCommerce stores with a custom plugin",
+  ],
+  teaches: "software development at SENA, since 2023",
+};
 
-I build websites, online stores and internal systems. I also connect the tools a company already uses, so repetitive work gets done on its own.
+while (sebastian.finds("repetitive work")) {
+  sebastian.automates.push("that too");
+}
+```
 
 ## Technologies I use
 

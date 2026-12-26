@@ -2,9 +2,27 @@
 
 [English version](README.en.md)
 
-Soy desarrollador full stack. Hago sitios web, tiendas en línea y automatizaciones.
+```ts
+const sebastian = {
+  rol: "full stack developer",
+  base: "Colombia",
+  programaDesde: 2015,
+  frontend: ["TypeScript", "React", "Next.js", "Tailwind", "GSAP"],
+  backend: ["PHP", "Node", "Python", "Prisma", "MySQL"],
+  tiendas: ["Shopify", "WooCommerce"],
+  automatiza: ["n8n", "webhooks", "APIs", "IA"],
+  enProduccion: [
+    "ecommerce en Shopify para 4 países",
+    "reservas con un agente automático",
+    "tiendas en WooCommerce con plugin propio",
+  ],
+  enseña: "desarrollo de software en el SENA, desde 2023",
+};
 
-Programo sitios, tiendas y sistemas internos. También conecto las herramientas que una empresa ya usa, para que el trabajo repetido se haga solo.
+while (sebastian.encuentra("trabajo repetido")) {
+  sebastian.automatiza.push("eso también");
+}
+```
 
 ## Tecnologías que uso
 
